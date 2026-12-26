@@ -1,0 +1,10 @@
+* b52505a (release/1.0.3) release: 1.0.3
+| * 30b33c7 (release/1.0.2) release: 1.0.2
+|/  
+| * 5906ad4 (release/1.0.1) release: 1.0.1
+|/  
+*   2a2cc35 (HEAD -> main, tag: v1.0.0, develop) merge release 1.0.0
+|\  
+| * b7aa216 (release/1.0.0) release: 1.0.0
+|/  
+* 4c9844c chore: initial baseline

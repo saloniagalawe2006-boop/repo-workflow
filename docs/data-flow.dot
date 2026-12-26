@@ -1,0 +1,8 @@
+digraph D {
+  rankdir=LR; node [shape=box, style="rounded,filled", fillcolor="#eef3fb", fontname="Helvetica", fontsize=11];
+  a [label="input/practice-data.csv\n(original, never edited)"];
+  b [label="data/pipeline-runs.csv\n(working copy)"];
+  c [label="release branch"]; d [label="validate.py\nin server gate"];
+  e [label="main + vX.Y.Z tag"]; f [label="output/ + evidence/\nresults and logs"];
+  a -> b -> c -> d -> e -> f; d -> f [label="rejections"];
+}

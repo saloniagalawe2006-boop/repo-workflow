@@ -1,0 +1,11 @@
+T01 Normal input
+Expected: Release of 24 valid records is accepted into main
+Mode: real git push
+Operation: git push origin main
+Exit code: 0
+refs/heads/main before: 4c9844c03c8c7b2b355c0eaa9d2dde1f2d9f1d61
+refs/heads/main after:  2a2cc35b045bf34f402b301630eb99814654a843
+
+--- output ---
+To <sandbox>\sandbox\origin.git
+   4c9844c..2a2cc35  main -> main

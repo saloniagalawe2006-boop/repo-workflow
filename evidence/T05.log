@@ -1,0 +1,14 @@
+T05 Force push to main
+Expected: History rewrite is rejected
+Mode: real git push
+Operation: git push --force origin main
+Exit code: 1
+refs/heads/main before: 2a2cc35b045bf34f402b301630eb99814654a843
+refs/heads/main after:  2a2cc35b045bf34f402b301630eb99814654a843
+
+--- output ---
+remote: POLICY REJECTED refs/heads/main: force push (history rewrite) is not allowed        
+remote: 
+To <sandbox>\sandbox\origin.git
+ ! [remote rejected] main -> main (pre-receive hook declined)
+error: failed to push some refs to '<sandbox>\sandbox\origin.git'

@@ -1,0 +1,14 @@
+T07 Move release tag
+Expected: Existing tag v1.0.0 cannot be moved
+Mode: real git push
+Operation: git push --force origin v1.0.0
+Exit code: 1
+refs/tags/v1.0.0 before: 05d20434dd28492a2303ef21e3e8e9d98531927f
+refs/tags/v1.0.0 after:  05d20434dd28492a2303ef21e3e8e9d98531927f
+
+--- output ---
+remote: POLICY REJECTED refs/tags/v1.0.0: release tags cannot be moved or deleted        
+remote: 
+To <sandbox>\sandbox\origin.git
+ ! [remote rejected] v1.0.0 -> v1.0.0 (pre-receive hook declined)
+error: failed to push some refs to '<sandbox>\sandbox\origin.git'

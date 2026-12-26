@@ -1,0 +1,9 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Release of 24 valid records is accepted into main,[git push] Accepted; server ref changed,PASS,evidence/T01.log
+T02,Missing or empty input,Empty data file is rejected,[git push] Rejected; server ref unchanged; refs/heads/main: data validation failed: input is empty,PASS,evidence/T02.log
+T02b,Missing value (synthetic),"Blank duration_seconds is rejected, not filled in",[git push] Rejected; server ref unchanged; refs/heads/main: data validation failed: line 2: missing value for duration_seconds,PASS,evidence/T02b.log
+T03,Constraint violation,duration_seconds = -5 is rejected,"[git push] Rejected; server ref unchanged; refs/heads/main: data validation failed: line 2: duration_seconds '-5' must be a whole number of seconds, 0 or more",PASS,evidence/T03.log
+T04,Direct push to main,Commit that skips the release branch is rejected,[git push] Rejected; server ref unchanged; refs/heads/main: direct push to main is blocked; merge a release/* or hotfix/* branch with --no-ff,PASS,evidence/T04.log
+T05,Force push to main,History rewrite is rejected,[git push] Rejected; server ref unchanged; refs/heads/main: force push (history rewrite) is not allowed,PASS,evidence/T05.log
+T06,Delete main,Deletion is rejected,[git push] Rejected; server ref unchanged; refs/heads/main: protected branch cannot be deleted,PASS,evidence/T06.log
+T07,Move release tag,Existing tag v1.0.0 cannot be moved,[git push] Rejected; server ref unchanged; refs/tags/v1.0.0: release tags cannot be moved or deleted,PASS,evidence/T07.log

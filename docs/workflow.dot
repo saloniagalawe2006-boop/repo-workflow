@@ -1,0 +1,23 @@
+digraph W {
+  rankdir=TB; nodesep=0.45; ranksep=0.45;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  feature [label="feature/*\none change per branch"];
+  develop [label="develop\nintegration (no force push / delete)"];
+  release [label="release/X.Y.Z\nstabilise"];
+  gate [shape=diamond, fillcolor="#fff2cc", label="Server gate\n(pre-receive)"];
+  reject [label="Push rejected\nmain unchanged", fillcolor="#fde2e2"];
+  main [label="main (protected)\nreleased code", fillcolor="#e2f4e2"];
+  tag [label="tag vX.Y.Z\nimmutable", fillcolor="#e2f4e2"];
+  hotfix [label="hotfix/X.Y.Z\nurgent fix from main"];
+  feature -> develop [label="merge"];
+  develop -> feature [label="branch", style=dashed];
+  develop -> release [label="branch"];
+  release -> gate [label="--no-ff merge to main, push"];
+  hotfix -> gate [label="--no-ff merge to main, push"];
+  gate -> main [label="all rules pass"];
+  gate -> reject [label="any rule fails"];
+  main -> tag;
+  main -> hotfix [style=dashed, label="branch"];
+  main -> develop [style=dashed, label="back-merge after release"];
+}
